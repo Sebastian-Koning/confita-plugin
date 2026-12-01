@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "confita": {
+      "type": "http",
+      "url": "https://mcp.confita.app/mcp"
+    }
+  }
+}

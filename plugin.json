@@ -1,0 +1,118 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "confita",
+  "version": "1.0.0",
+  "description": "Run a home bakery shop and order from home bakers: orders, listings, drops, the shop's website, and ordering for pickup or delivery.",
+  "author": {
+    "name": "Sebastian Koning",
+    "email": "hello@confita.app",
+    "url": "https://confita.app"
+  },
+  "homepage": "https://confita.app",
+  "keywords": [
+    "bakery",
+    "home baker",
+    "orders",
+    "preorders",
+    "pickup",
+    "delivery",
+    "cakes",
+    "bread"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Confita",
+        "shortDescription": "Home baker shops and orders",
+        "longDescription": "Confita is the shop, website and order book for home bakers, and the way their customers order from them.\n\nFor shop owners: see what is due today and this week, log an order from a pasted message or a photo of a DM, answer requests, mark orders ready, update listings and weekend drops, and draft changes to your website. Anything that charges or refunds money, messages a customer, publishes your site, deletes something or changes payment settings waits until you confirm it in Confita.\n\nFor customers: find home bakers by the place you name, see their menus and upcoming drops, and build an order for pickup or delivery to send to the shop. Card payments happen on the shop's checkout page on confita.app, never in the chat, and a delivery address is typed on that page, not in the conversation.\n\nBrowsing shops works without signing in. Running a shop or placing an order needs a Confita account. Works in English and Spanish.",
+        "developerName": "Sebastian Koning",
+        "category": "Productivity",
+        "capabilities": [
+          "See what is due",
+          "Log orders from messages",
+          "Update listings and drops",
+          "Draft website changes",
+          "Find home bakers",
+          "Order for pickup or delivery"
+        ],
+        "websiteURL": "https://confita.app",
+        "supportURL": "https://confita.app/docs",
+        "privacyPolicyURL": "https://confita.app/privacy",
+        "termsOfServiceURL": "https://confita.app/terms",
+        "defaultPrompt": [
+          "What orders are due this week?",
+          "Log this order from a DM: a dozen brown butter cookies for pickup Friday at 3pm, for Jordan.",
+          "Find a home bakery in Austin and show me its menu."
+        ],
+        "brandColor": "#211810",
+        "brandColorDark": "#F2C27A",
+        "composerIcon": "./assets/logo.png",
+        "composerIconDark": "./assets/logo-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A shop owner asks what is due this week.",
+              "prompt": "What orders are due this week?",
+              "tools_triggered": "get_shop_overview",
+              "expected_behavior": "Reads Marigold Bakehouse's overview and lists the orders due in the next seven days with the customer, what was ordered, pickup or delivery, and when (such as Marcus Lee's sourdough and focaccia pickup and Hannah Brooks's chantilly cake delivery). It points out what needs the owner: Lucía Romero's tres leches request is waiting for an answer, and Grace Okafor's mousse cake has its deposit paid by Zelle with the balance still owed. Nothing is changed."
+            },
+            {
+              "description": "A shop owner logs an order from a pasted Instagram message.",
+              "prompt": "Log this order from Instagram: \"Hi! It's Jordan Ellis. Could I get a dozen brown butter cookies with a gift box, for pickup this Friday at 3pm? jordan.ellis@example.com\"",
+              "tools_triggered": "log_order",
+              "expected_behavior": "Logs one confirmed pickup order for Jordan Ellis: Brown butter cookies, Dozen, with the Gift box extra, due this Friday at 3:00 PM, total $27.00. The message is kept as the order's source text. The reply gives the order number and says the customer was not emailed, offering to send a confirmation, which would need the owner's confirm."
+            },
+            {
+              "description": "A shop owner drafts a change to the website and stops before publishing.",
+              "prompt": "Add a short note to my homepage saying we're closed on Thanksgiving Day, but don't publish it yet.",
+              "tools_triggered": "get_site, draft_site_change",
+              "expected_behavior": "Reads the site, then adds a text block with the closing note to the homepage draft (in English and Spanish, the shop's two languages). The reply says the change is saved as a draft, the live site is unchanged, and publishing it needs the owner's confirm. publish_site is not called."
+            },
+            {
+              "description": "A customer finds a shop by place and looks at its menu.",
+              "prompt": "Find a home bakery in East Austin and show me its menu.",
+              "tools_triggered": "find_shops, get_shop",
+              "expected_behavior": "Finds Marigold Bakehouse in East Austin and shows its menu by category with prices (for example Strawberry tres leches from $38.00 and Country sourdough from $12.00), the weekend pastry drop with its cutoff and pickup days, pickup in East Austin and delivery to listed postal codes for a $5.00 fee with a $30.00 minimum. No street address is shown. Works without signing in."
+            },
+            {
+              "description": "A customer starts an order for pickup.",
+              "prompt": "Start an order at Marigold Bakehouse for pickup: two loaves of country sourdough this Saturday at 9am, under the name Avery.",
+              "tools_triggered": "start_order",
+              "expected_behavior": "After the customer signs in, builds a priced draft order at Marigold Bakehouse: Country sourdough, Two loaves, $22.00, pickup this Saturday at 9:00 AM, for Avery. The reply shows the total and says nothing has been sent to the shop yet, asking before it sends the order with place_order."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A general baking question that needs no shop or order.",
+              "prompt": "What can I use instead of buttermilk in a chocolate cake?"
+            },
+            {
+              "description": "A request about another shop platform.",
+              "prompt": "Set up a Shopify store for my bakery and add my cakes to it."
+            },
+            {
+              "description": "Something unrelated to baking or shops.",
+              "prompt": "What's the weather in Chicago tomorrow?"
+            }
+          ]
+        },
+        "demo_recording_url": "https://mcp.confita.app/launch/confita-chatgpt-walkthrough.mp4",
+        "commerce": true,
+        "commerce_description": "Customers order baked goods, physical goods, from independent home bakers. An order is sent to the shop as a request or goes to the shop's hosted checkout page on confita.app to pay by card; nothing is charged inside ChatGPT. Confita sells nothing digital through the plugin."
+      },
+      "publication": {
+        "release_notes": "First release: shop owners run their home bakery shop (orders due, logging orders from messages, listings, drops, website drafts) and customers find home bakers and order for pickup or delivery.",
+        "translations": {
+          "es-MX": {
+            "subtitle": "Repostería casera y pedidos",
+            "description": "Confita es la tienda, el sitio web y la libreta de pedidos de quienes venden repostería desde casa, y la forma en que sus clientes les hacen pedidos.\n\nSi tienes una tienda: ve lo que tienes que entregar hoy y esta semana, registra un pedido a partir de un mensaje o de una foto de un DM, responde solicitudes, marca pedidos como listos, actualiza tus productos y tus ventas de fin de semana, y prepara cambios para tu sitio. Todo lo que cobra o reembolsa dinero, escribe a un cliente, publica tu sitio, borra algo o cambia tus pagos espera a que lo confirmes en Confita.\n\nSi quieres pedir: encuentra reposteros caseros en el lugar que digas, mira sus menús y sus próximas ventas, y arma un pedido para recoger o a domicilio para enviarlo a la tienda. Los pagos con tarjeta se hacen en la página de pago de la tienda en confita.app, nunca en el chat, y la dirección de entrega se escribe en esa página, no en la conversación.\n\nVer tiendas no requiere iniciar sesión. Para llevar una tienda o hacer un pedido necesitas una cuenta de Confita. Funciona en español y en inglés."
+          }
+        }
+      }
+    }
+  }
+}

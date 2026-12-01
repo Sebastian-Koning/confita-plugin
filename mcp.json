@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "confita": {
+      "type": "streamable-http",
+      "url": "https://mcp.confita.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}
