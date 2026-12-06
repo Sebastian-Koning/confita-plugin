@@ -5,7 +5,9 @@
   "description": "Run a home bakery shop with Confita: log orders from messages, set up a shop from a photo of your baking, change your website, and write a newsletter to your customers.",
   "author": { "name": "Sebastian Koning", "url": "https://confita.app" },
   "homepage": "https://confita.app",
+  "repository": "https://github.com/Sebastian-Koning/confita-plugin",
   "privacyPolicyUrl": "https://confita.app/privacy",
+  "termsOfServiceUrl": "https://confita.app/terms",
   "license": "MIT",
   "keywords": ["bakery", "home baker", "orders", "preorders", "website", "newsletter"]
 }
