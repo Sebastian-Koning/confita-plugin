@@ -1,0 +1,15 @@
+{
+  "name": "confita",
+  "description": "Confita's plugin for home bakers: the connector to her shop and its skills.",
+  "owner": {
+    "name": "Confita",
+    "url": "https://confita.app"
+  },
+  "plugins": [
+    {
+      "name": "confita",
+      "source": "./",
+      "description": "Run a home bakery shop with Confita from your AI assistant."
+    }
+  ]
+}
