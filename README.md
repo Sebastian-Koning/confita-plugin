@@ -13,12 +13,9 @@ customers.
 | `photo-to-shop` | Send a photo of your bake, or paste your menu | A look and colors from the photo, your first products with the prices you give, and a preview of your site. |
 | `build-site` | "Change the title on my homepage", "add my pickup hours" | The change goes into a draft, you get a preview link, and it goes live when you tap Confirm. |
 | `write-newsletter` | "Tell my list the cardamom buns are back" | A newsletter in your shop's style, a test in your own Gmail, and the send when you tap Confirm. |
-| `announce-menu` (Pro) | "My new holiday menu is ready, tell everyone" | The drop on your site with a post, a newsletter to your list and a caption you post yourself. |
-| `holiday-preorders` (Pro) | "I want to take Christmas preorders" | Listings, the order window, pickup times and limits, a post, a newsletter and days off. |
-| `weekly-seo` (Pro) | "Do my weekly SEO" | New listing text and page titles in the words people search for, shown to you before anything goes live. |
 
-The three Pro skills read their steps from your shop, so they work on a shop with Pro. On Free,
-your assistant tells you what the skill does and helps with what you asked.
+On Confita Pro, the connector also offers three playbooks: announcing a new menu, taking holiday
+preorders, and a weekly SEO pass. Ask your assistant for one by name.
 
 Nothing reaches a customer and nothing goes public until you tap Confirm in Confita. Your
 assistant gives you the link; it cannot confirm for you.

@@ -1,7 +1,7 @@
 {
   "name": "confita",
   "displayName": "Confita",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Run a home bakery shop with Confita: log orders from messages, set up a shop from a photo of your baking, change your website, and write a newsletter to your customers.",
   "author": { "name": "Sebastian Koning", "url": "https://confita.app" },
   "homepage": "https://confita.app",
