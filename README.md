@@ -17,8 +17,34 @@ customers.
 On Confita Pro, the connector also offers three playbooks: announcing a new menu, taking holiday
 preorders, and a weekly SEO pass. Ask your assistant for one by name.
 
-Nothing reaches a customer and nothing goes public until you tap Confirm in Confita. Your
-assistant gives you the link; it cannot confirm for you.
+## What the connector's tools can do
+
+The connector reads and changes your Confita shop, signed in as you. Some of its tools send,
+publish, delete, move money or change how you get paid:
+
+- **Send:** email the customer of an order (`message_customer`), tell a customer you declined or
+  cancelled their order (`decide_order`), send a newsletter to your subscribers from your own
+  Gmail (`send_newsletter`), and tell Confita's team where a tool fell short
+  (`send_agent_feedback`). As a customer, it places an order with a shop or withdraws one
+  (`place_order`, `cancel_order`).
+- **Publish:** put your site or a blog post live, or go back to the last live version
+  (`publish_site`); post a public reply to a review, or hide or show a review (`save_review`);
+  put listings and drops on your shop for customers to order (`set_up_shop`, `save_listing`,
+  `save_drop`).
+- **Delete:** delete a listing, drop, page, post, coupon, pickup place or delivery zone
+  (`delete_item`). Customers and orders are never deleted.
+- **Pay:** charge a customer's card when you accept their order (`decide_order`) and refund all or
+  part of a payment (`refund_payment`). A customer pays on the shop's checkout page on
+  confita.app, never in the chat.
+- **Change access:** start connecting card payments through Stripe or Square (you finish it
+  yourself on a Confita page), disconnect them, or change the ways customers pay outside Confita
+  (`change_payment_settings`).
+
+These wait until you tap Confirm in Confita: emailing a customer, sending a newsletter, publishing
+your site or a post, posting a review reply, deleting, charging a card, refunding, cancelling an
+order, deciding a payment receipt, disconnecting card payments and changing a way to pay outside
+Confita. Your assistant gives you the link; it cannot confirm for you. Everything else, such as
+saving a listing or declining an order, happens straight away, as it does in the app.
 
 ## Install
 

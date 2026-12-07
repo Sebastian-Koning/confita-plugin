@@ -1,8 +1,8 @@
 {
   "name": "confita",
   "displayName": "Confita",
-  "version": "1.1.1",
-  "description": "Run a home bakery shop with Confita: log orders from messages, set up a shop from a photo of your baking, change your website, and write a newsletter to your customers.",
+  "version": "1.1.2",
+  "description": "Run a home bakery shop with Confita: log orders from messages, set up a shop from a photo of your baking, change your website, and write a newsletter to your customers. Its connector can email your customers, send your newsletter, publish your site, delete listings, charge and refund payments and change how you get paid; each of these waits for your Confirm tap in Confita.",
   "author": { "name": "Sebastian Koning", "url": "https://confita.app" },
   "homepage": "https://confita.app",
   "repository": "https://github.com/Sebastian-Koning/confita-plugin",
